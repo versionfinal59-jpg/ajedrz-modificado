@@ -104,71 +104,20 @@ app.get(`${config.api.prefix}/health`, (req, res) => {
   });
 });
 
-// Ruta para servir una página HTML básica en la ruta principal
-app.get('/', (req, res) => {
-  res.send(`
-    <!DOCTYPE html>
-    <html lang="es">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>AjedrezTorns 1.8</title>
-      <style>
-        body {
-          font-family: Arial, sans-serif;
-          line-height: 1.6;
-          margin: 0;
-          padding: 20px;
-          background-color: #f5f5f5;
-          color: #333;
-        }
-        .container {
-          max-width: 800px;
-          margin: 0 auto;
-          background-color: white;
-          padding: 20px;
-          border-radius: 5px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-          color: #2c3e50;
-          border-bottom: 2px solid #3498db;
-          padding-bottom: 10px;
-        }
-        .btn {
-          display: inline-block;
-          background-color: #3498db;
-          color: white;
-          padding: 10px 15px;
-          text-decoration: none;
-          border-radius: 4px;
-          margin-top: 15px;
-        }
-        .btn:hover {
-          background-color: #2980b9;
-        }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <h1>Bienvenido a AjedrezTorns 1.8</h1>
-        <p>Esta es la página principal del proyecto AjedrezTorns.</p>
-        <p>El frontend completo aún no está disponible, pero puedes acceder a la API y su documentación.</p>
-        <div>
-          <a href="/api" class="btn">Acceder a la API</a>
-          <a href="/api-docs" class="btn">Ver documentación</a>
-        </div>
-      </div>
-    </body>
-    </html>
-  `);
-});
-
-// Ruta para manejar otras rutas que no sean de la API
+// SPA fallback - servir React app para rutas no-API
 app.get('*', (req, res, next) => {
-  // Excluir rutas de API
-  if (!req.path.startsWith(config.api.prefix) && !req.path.startsWith('/api-docs')) {
-    res.redirect('/');
+  // Solo para rutas que no sean de API, uploads, o documentación
+  if (!req.path.startsWith(config.api.prefix) && 
+      !req.path.startsWith('/api-docs') && 
+      !req.path.startsWith('/uploads') &&
+      !req.path.startsWith('/socket.io')) {
+    // Servir el index.html del frontend React para SPA routing
+    res.sendFile(path.join(__dirname, '../../frontend/dist/index.html'), (err) => {
+      if (err) {
+        logger.error('Error sirviendo frontend:', err);
+        res.status(500).send('Error interno del servidor');
+      }
+    });
   } else {
     // Continuar con la siguiente ruta para peticiones a la API
     next();
@@ -182,6 +131,17 @@ app.use(errorHandler);
 // Manejo de conexiones de Socket.IO con autenticación
 io.use(async (socket, next) => {
   try {
+    // En modo desarrollo sin Supabase, permitir conexiones sin autenticación
+    if (!supabase) {
+      socket.user = { 
+        id: `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        email: 'guest@localhost',
+        isGuest: true 
+      };
+      logger.info(`Conexión de invitado en modo desarrollo: ${socket.user.id}`);
+      return next();
+    }
+    
     const token = socket.handshake.auth.token;
     
     if (!token) {
