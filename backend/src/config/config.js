@@ -13,13 +13,13 @@ const env = process.env.NODE_ENV || 'development';
 const baseConfig = {
   env,
   port: parseInt(process.env.PORT, 10) || 3001,
-  host: process.env.HOST || 'localhost',
+  host: process.env.HOST || '0.0.0.0',
   api: {
     prefix: process.env.API_PREFIX || '/api',
     version: process.env.API_VERSION || 'v1',
   },
   cors: {
-    origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+    origin: process.env.CORS_ORIGIN || 'http://localhost:5000',
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     credentials: true,
   },
