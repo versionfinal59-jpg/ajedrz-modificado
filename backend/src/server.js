@@ -42,15 +42,21 @@ import { initWebSocket, gameNotifications, tournamentNotifications, chatNotifica
 // Inicializar WebSocket server
 initWebSocket(server);
 
-// Configurar Supabase
-const supabaseUrl = config.supabase.url;
-const supabaseKey = config.supabase.key;
-const supabase = createClient(supabaseUrl, supabaseKey, {
-  auth: {
-    autoRefreshToken: true,
-    persistSession: true,
-  },
-});
+// Configurar Supabase (opcional para desarrollo)
+let supabase = null;
+if (config.supabase.url && config.supabase.key) {
+  const supabaseUrl = config.supabase.url;
+  const supabaseKey = config.supabase.key;
+  supabase = createClient(supabaseUrl, supabaseKey, {
+    auth: {
+      autoRefreshToken: true,
+      persistSession: true,
+    },
+  });
+  console.log('✅ Supabase conectado correctamente');
+} else {
+  console.log('⚠️ Supabase no configurado - funcionando en modo desarrollo local');
+}
 
 // Middleware básico
 app.use(helmet());
@@ -329,23 +335,26 @@ io.on('connection', (socket) => {
 // Iniciar servidor
 const startServer = async () => {
   try {
-    // Verificar conexión a Supabase
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .limit(1);
-      
-    if (error) {
-      logger.error('Error al conectar con Supabase:', error.message);
-    } else {
-      logger.info('Conexión exitosa a Supabase');
+    // Verificar conexión a Supabase (solo si está configurado)
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .limit(1);
+        
+      if (error) {
+        logger.error('Error al conectar con Supabase:', error.message);
+      } else {
+        logger.info('Conexión exitosa a Supabase');
+      }
     }
     
     // Iniciar servidor
     server.listen(config.port, config.host, () => {
-      logger.info(`Servidor ejecutándose en http://${config.host}:${config.port}`);
-      logger.info(`Modo: ${config.env}`);
-      logger.info(`Ruta base de la API: ${config.api.prefix}`);
+      logger.info(`🚀 Servidor ejecutándose en http://${config.host}:${config.port}`);
+      logger.info(`📦 Modo: ${config.env}`);
+      logger.info(`🛣️  Ruta base de la API: ${config.api.prefix}`);
+      logger.info(`♟️  AjedrezTorns 1.8 Backend - Listo para partidas!`);
     });
   } catch (error) {
     logger.error('Error al iniciar el servidor:', error);

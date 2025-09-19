@@ -15,3 +15,4 @@
 ::1 - - [18/Sep/2025:03:24:20 +0000] "GET /?ide_webview_request_time=1758155626222 HTTP/1.1" - - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"
 ::1 - - [18/Sep/2025:19:44:37 +0000] "GET / HTTP/1.1" 304 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 ::1 - - [18/Sep/2025:19:44:37 +0000] "GET /favicon.ico HTTP/1.1" 302 23 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+127.0.0.1 - - [19/Sep/2025:23:33:06 +0000] "GET /api/health HTTP/1.1" 200 129 "-" "curl/8.14.1"
