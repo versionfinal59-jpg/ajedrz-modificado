@@ -1,0 +1,137 @@
+2. MODOS DE JUEGO (55 en total)
+   1. Clásico
+   2. Relámpago
+   3. A ciegas
+   4. Torneos
+   5. Entrenamiento
+   6. Puzzle del día
+   7. Bullet
+   8. Blitz
+   9. Correspondencia
+   10. 960 (Fischer Random)
+   11. Rey de la colina
+   12. Ajedrez atómico
+   13. Horda
+   14. Tres jaques
+   15. Peón loco
+   16. Capablanca
+   17. Aleatorio total
+   18. Tablero mini (6x6)
+   19. Tablero gigante (12x12)
+   20. Torneo suizo
+   21. Arena
+   22. Knockout
+   23. Puzzle Rush
+   24. Entrenamiento táctico
+   25. Entrenamiento de finales
+   26. Modo histórico (recrear partidas famosas)
+   27. Modo educativo (con consejos en pantalla)
+   28. Modo infantil
+   29. Rompecabezas de mates
+   30. Velocidad extrema (15s por jugador)
+   31. Ajedrez 4 jugadores
+   32. Ajedrez por equipos
+   33. Ajedrez cooperativo
+   34. Torneo maratón
+   35. Emparejamiento personalizado
+   36. IA contra IA
+   37. Entrenamiento con comentarios de IA
+   38. Reto por puntuación
+   39. Partidas simultáneas
+   40. Simulación de campeonatos mundiales
+   41. Ajedrez temático
+   42. Posiciones aleatorias
+   43. Juego con desventaja
+   44. Juego con ventaja
+   45. Partida de análisis
+   46. Torneo escolar
+   47. Modo streamer (con overlay)
+   48. Tablero gigante visual
+   49. Ajedrez 3D inmersivo
+   50. Realidad aumentada (modo demo)
+   51. Partidas históricas interactivas
+   52. Ajedrez con chat integrado
+   53. Torneo automático global
+   54. Competencia diaria
+   55. Modo 3D especial con cámara libre, vista frontal y ver dentro de las piezas.
+
+3. INTELIGENCIAS ARTIFICIALES (55 bots en total, todos basados en Stockfish)
+   - Se colocan en la **barra lateral → sección “Bots”**.
+   - Cada bot representa un estilo distinto de juego, todos controlados por Stockfish.
+
+   1. MagnusBot (juega como campeón mundial)
+   2. KasparovBot (agresivo y táctico)
+   3. CapablancaBot (posicional clásico)
+   4. TalBot (sacrificios brillantes)
+   5. FischerBot (perfecto en apertura)
+   6. KarpovBot (defensivo estratégico)
+   7. AlphaBot (inspirado en AlphaZero)
+   8. HumanMind (piensa como humano al analizar)
+   9. Observer (detecta errores y comenta)
+   10. Stratego (sugiere planes)
+   11. MatchMaker (organiza emparejamientos)
+   12. Regulus (valida reglas y movimientos)
+   13. Visualis3D (cámara y animaciones)
+   14. Speedy (especial en bullet)
+   15. BlitzMaster (juega blitz perfecto)
+   16. EndGameKing (maestro de finales)
+   17. PuzzleBot (resuelve tácticas)
+   18. DefenseBot (hiperdefensivo)
+   19. AttackBot (ataque constante)
+   20. GambitBot (juega gambitos arriesgados)
+   21. OpeningBook (solo usa aperturas famosas)
+   22. BlindfoldBot (no muestra tablero)
+   23. RandomBot (movimientos locos)
+   24. LearningBot (se adapta al rival)
+   25. BeginnerBot (nivel bajo)
+   26. KidBot (enseña mientras juega)
+   27. MarathonBot (para juegos largos)
+   28. HistoryBot (juega partidas famosas)
+   29. DailyBot (reto diario)
+   30. KnightLover (usa caballos a lo loco)
+   31. BishopMaster (juega alfiles magistrales)
+   32. RookBot (prioriza torres)
+   33. QueenBot (abusa de la dama)
+   34. PawnStormer (avanza peones agresivamente)
+   35. FortressBot (construye muros)
+   36. SacrificeBot (sacrifica piezas seguido)
+   37. DrawBot (busca tablas)
+   38. Trickster (juega trampas)
+   39. EnduranceBot (resiste bajo tiempo)
+   40. SwarmBot (juega como la Horda)
+   41. AtomicBot (modo atómico)
+   42. HillBot (rey de la colina)
+   43. HordeBot (modo horda)
+   44. ThreeCheckBot (modo tres jaques)
+   45. MiniBoardBot (tablero pequeño)
+   46. GiantBoardBot (tablero gigante)
+   47. TeamBot (modo equipos)
+   48. CoopBot (modo cooperativo)
+   49. StreamerBot (interactivo con overlay)
+   50. ARBot (realidad aumentada)
+   51. ThematicBot (posiciones temáticas)
+   52. HandicapBot (juega con desventaja)
+   53. AdvantageBot (juega con ventaja)
+   54. AnalyzerBot (especialista en análisis)
+   55. WorldChampBot (simula campeones mundiales).
+
+4. EXAMINAR PARTIDAS
+   - Importar cualquier archivo PGN (chess.com, lichess y otros).
+   - Tablero interactivo para examinar jugada por jugada.
+   - IA **HumanMind** analiza las jugadas simulando el razonamiento humano.
+
+5. PANTALLA PRINCIPAL
+   - Un **tablero en vivo** mostrando partidas que se estén jugando en ese momento.
+   - Opción **"Jugar con IA"** → abre el panel lateral de bots.
+   - Opción **"Emparejamiento automático"** → busca partida en línea y empareja al jugador.
+   - Diseño minimalista, claro y profesional.
+
+6. TORNEOS
+   - Interfaz profesional: clasificación, estadísticas, emparejamientos.
+   - Brackets estables (solucionar problemas anteriores).
+   - Soporte para todos los modos de juego, incluyendo **torneo personalizado**.
+
+7. OPTIMIZACIÓN
+   - Escalable para agregar modos de juego nuevos sin romper la app.
+   - Compatible en PC, móvil y navegador.
+   - Documentación clara (README + comentarios).
