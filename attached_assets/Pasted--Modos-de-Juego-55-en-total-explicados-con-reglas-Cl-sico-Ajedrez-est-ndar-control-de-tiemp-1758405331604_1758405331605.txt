@@ -1,0 +1,194 @@
+🎮 Modos de Juego (55 en total, explicados con reglas)
+
+Clásico → Ajedrez estándar, control de tiempo normal (10–30 min).
+
+Relámpago → Partidas rápidas con 3–5 min por jugador.
+
+Bullet → Partidas de 1 min por jugador.
+
+A ciegas → El tablero está oculto, el jugador juega de memoria.
+
+960 (Fischer Random) → Piezas de la primera fila colocadas aleatoriamente (con reglas válidas de enroque).
+
+Torneos → Partidas competitivas con bracket profesional.
+
+Entrenamiento táctico → Resolver ejercicios de jaque mate en 1, 2 o 3 movimientos.
+
+Puzzle del día → Un problema nuevo diario con ranking.
+
+Juego por correspondencia → Jugadas con límite de horas/días para responder.
+
+Modo Aprendizaje → Explicación automática de errores y sugerencias tras cada jugada.
+
+Modo Análisis → Ver jugadas alternativas con evaluación de Stockfish.
+
+Armagedón → Blancas tienen más tiempo, pero negras ganan si empatan.
+
+Rey de la colina → Gana el primero que lleve su rey al centro (d4, d5, e4, e5).
+
+Tres jaques → Gana quien dé 3 jaques al rival.
+
+Captura obligatoria → Es obligatorio capturar si hay jugada posible.
+
+Peón loco → Cada vez que mueves, aparece un peón extra en tu base.
+
+Antichess → El objetivo es perder todas tus piezas. Capturar es obligatorio.
+
+Rey asesino → Solo gana dando mate con el rey participando en el ataque.
+
+Tablero 10x10 → Ajedrez extendido con más peones y torres.
+
+Tablero 5x5 → Micro-ajedrez, con menos piezas.
+
+3 Tableros simultáneos → Se juegan 3 partidas a la vez.
+
+Modo Equipo → 2 vs 2, cada jugador controla medio tablero.
+
+Modo Espejo → Las piezas se mueven en espejo respecto al rival.
+
+Ajedrez aleatorio total → Piezas pueden reaparecer en casillas distintas al ser capturadas.
+
+Ajedrez atómico → Al capturar, explotan las casillas alrededor.
+
+Ajedrez con dados → Se tira un dado para elegir qué pieza puedes mover.
+
+Peones locos → Peones pueden moverse hacia atrás.
+
+Ajedrez sin enroque → No se permite enrocar.
+
+Ajedrez sin jaque mate → Gana quien capture al rey (no mate).
+
+Modo Survival → Cada victoria te da vidas extra, pierdes al quedarte sin vidas.
+
+Ajedrez con niebla de guerra → Solo ves casillas donde tus piezas pueden mover.
+
+Ajedrez de cartas → Cada turno puedes usar cartas de poder (ej. mover dos veces).
+
+Ajedrez japonés (Shogi) → Piezas capturadas se pueden volver a poner en tu lado.
+
+Ajedrez chino (Xiangqi) → Con reglas del ajedrez chino.
+
+Ajedrez 3D → Cámara que permite ver dentro de las piezas y mover con perspectiva 3D.
+
+Modo Fantasma → Algunas piezas del rival están invisibles hasta que ataquen.
+
+Modo Reloj infinito → No hay límite de tiempo.
+
+Modo Blitz sin incrementos → 5 min exactos, sin añadir tiempo por jugada.
+
+Modo con incrementos → 3 min + 2 seg por jugada.
+
+Modo Handicap → Uno de los jugadores empieza sin piezas (ej. sin dama).
+
+Modo Desigual → Un jugador juega con más piezas que el otro.
+
+Modo Histórico → Recrear partidas famosas (ej. Kasparov vs Deep Blue).
+
+Modo Libre → Sin reglas, cualquier pieza puede moverse como quieras.
+
+Modo Trampa → Se permiten jugadas ilegales, pero si el rival las detecta, gana.
+
+Modo Escape → El rey debe escapar a una casilla segura predefinida.
+
+Modo Arena → Combate de jugadores en rondas continuas.
+
+Modo Velocidad extrema → Cada jugador tiene solo 10 segundos por toda la partida.
+
+Modo Didáctico → Explica jugada por jugada qué sucede y por qué.
+
+Modo Infantil → Solo con reyes, damas y peones para simplificar.
+
+Modo Peones gigantes → Los peones al llegar al centro se duplican.
+
+Modo Sin coronación → Peones que llegan al final no promocionan.
+
+Modo Bombas → Cada pieza capturada deja una bomba que explota tras 2 turnos.
+
+Modo Superhéroes → Cada pieza tiene habilidades especiales (ej. dama vuela por el tablero).
+
+Modo Misiones → Gana cumpliendo un reto especial (ej. llegar al fondo con un peón).
+
+Modo Ultra aleatorio → En cada turno, tus piezas cambian de lugar aleatoriamente.
+🤖 55 Bots con Stockfish
+
+En la barra lateral habrá una sección llamada “Bots”, con 55 rivales virtuales controlados por Stockfish, cada uno con personalidad y dificultad distinta (de nivel principiante a Gran Maestro).
+
+Ejemplos:
+
+Bot 1 → Principiante (ELO 800)
+
+Bot 10 → Amateur (ELO 1200)
+
+Bot 25 → Intermedio (ELO 1600)
+
+Bot 40 → Experto (ELO 2000)
+
+Bot 55 → Gran Maestro (ELO 3000+)
+
+Cada bot podrá configurarse con diferentes estilos (agresivo, defensivo, táctico, estratégico).
+
+🧠 6 Inteligencias Artificiales principales
+
+Además de los 55 bots, existirán 6 IAs principales integradas en módulos separados:
+
+HumanMind 🧠
+
+Analiza partidas como humano.
+
+Explica jugadas en lenguaje natural.
+
+Compatible con partidas importadas de Chess.com, Lichess y PGN.
+
+Observer 👀
+
+Supervisa partidas en vivo.
+
+Detecta errores (blunders) y oportunidades.
+
+Marca jugadas críticas en el tablero interactivo.
+
+Stratego ♟️
+
+Sugiere planes estratégicos a mediano plazo.
+
+Recomienda estructuras de peones, ataques y defensas.
+
+MatchMaker 🔗
+
+Gestiona emparejamiento automático y personalizado.
+
+Filtra rivales por ELO, modalidad y conexión.
+
+Regulus 📏
+
+Árbitro oficial del sistema.
+
+Valida reglas en todos los modos, incluidas variantes como horda, atómico, etc.
+
+Evita trampas y movimientos ilegales.
+
+Visualis3D 🎥
+
+Controla los gráficos 3D.
+
+Permite ver dentro de las piezas y rotar la cámara.
+
+Maneja animaciones y efectos visuales.
+
+🖥️ Pantalla principal
+
+Un tablero en vivo mostrando partidas destacadas en tiempo real.
+
+Botón “Jugar con IA” → lleva directamente a la sección de Bots.
+
+Botón “Emparejamiento automático” → busca rival online en segundos.
+
+📌 Extra
+
+El tablero debe ser interactivo y responsivo.
+
+Debe permitir importar archivos de Chess.com, Lichess y PGN.
+
+Los torneos tendrán interfaz profesional: clasificación, emparejamientos, estadísticas.
+
+El sistema debe ser modular, permitiendo añadir más modos de juego o bots sin romper el backend.
