@@ -1,470 +1,408 @@
-// Definición de todos los modos de juego disponibles en la plataforma
+// AjedrezTorns - Sistema de 55 Modos de Juego Únicos
+// Distribuidos en 5 categorías: Clásico, Especial, Torneo, Único, Entrenamiento
 
-// Modos Clásicos
+// CATEGORÍA CLÁSICA (11 modos)
 const ClassicModes = {
-  blitz3_2: {
-    id: 'blitz3_2',
-    name: 'Blitz 3+2',
+  classical: {
+    id: 'classical',
+    name: 'Clásico',
     category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 180, increment: 2 },
-    description: 'Tiempo rápido, partidas intensas',
+    timeControl: { initial: 1800, increment: 30 },
+    description: 'Ajedrez tradicional con tiempo estándar',
     rules: 'standard'
   },
-  blitz5_0: {
-    id: 'blitz5_0',
-    name: 'Blitz 5+0',
+  blitz: {
+    id: 'blitz',
+    name: 'Blitz',
     category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
     timeControl: { initial: 300, increment: 0 },
-    description: 'Sin incremento',
+    description: 'Partidas rápidas de 5 minutos',
     rules: 'standard'
   },
-  rapid10_5: {
-    id: 'rapid10_5',
-    name: 'Rapid 10+5',
-    category: 'classic',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 5 },
-    description: 'Incremento 5s por jugada',
-    rules: 'standard'
-  },
-  rapid15_0: {
-    id: 'rapid15_0',
-    name: 'Rapid 15+0',
-    category: 'classic',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 900, increment: 0 },
-    description: 'Partidas más largas',
-    rules: 'standard'
-  },
-  bullet1_0: {
-    id: 'bullet1_0',
-    name: 'Bullet 1+0',
+  bullet: {
+    id: 'bullet',
+    name: 'Bullet',
     category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
     timeControl: { initial: 60, increment: 0 },
-    description: '1 minuto sin incremento',
+    description: 'Partidas ultrarrápidas de 1 minuto',
     rules: 'standard'
   },
-  bullet2_1: {
-    id: 'bullet2_1',
-    name: 'Bullet 2+1',
+  rapid: {
+    id: 'rapid',
+    name: 'Rápidas',
     category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 120, increment: 1 },
-    description: '2 minutos con incremento 1s',
+    timeControl: { initial: 900, increment: 15 },
+    description: 'Partidas rápidas de 15 minutos',
     rules: 'standard'
   },
-  classic30_0: {
-    id: 'classic30_0',
-    name: 'Clásico 30+0',
+  daily: {
+    id: 'daily',
+    name: 'Diario',
     category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 1800, increment: 0 },
-    description: 'Control de tiempo largo',
+    timeControl: { initial: 86400, increment: 0 },
+    description: 'Una jugada por día',
     rules: 'standard'
   },
-  classic45_15: {
-    id: 'classic45_15',
-    name: 'Clásico 45+15',
+  correspondence: {
+    id: 'correspondence',
+    name: 'Correspondencia',
     category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 2700, increment: 15 },
-    description: 'Incremento de 15s',
+    timeControl: { initial: 259200, increment: 0 },
+    description: 'Partidas por correspondencia (3 días por jugada)',
     rules: 'standard'
   },
-  dailyTurns: {
-    id: 'dailyTurns',
-    name: 'Partida por turnos diarios',
+  unlimited: {
+    id: 'unlimited',
+    name: 'Sin Límite',
     category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 86400, increment: 0 }, // 24 horas en segundos
-    description: '1 jugada cada 24h',
+    timeControl: { initial: 0, increment: 0 },
+    description: 'Sin límite de tiempo',
     rules: 'standard'
   },
-  arena: {
-    id: 'arena',
-    name: 'Arena',
+  fischer: {
+    id: 'fischer',
+    name: 'Fischer Random',
     category: 'classic',
-    boardType: 'standard',
+    boardType: 'fischer',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 180, increment: 0 }, // Configurable
-    description: 'Múltiples partidas seguidas',
-    rules: 'standard'
-  }
-};
-
-// Modos Especiales
-const SpecialModes = {
-  kingOfTheHill: {
-    id: 'kingOfTheHill',
-    name: 'King of the Hill',
-    category: 'special',
-    boardType: 'standard',
+    timeControl: { initial: 900, increment: 15 },
+    description: 'Posición inicial aleatoria',
+    rules: 'fischer',
+    specialElements: { randomStartPosition: true }
+  },
+  crazyhouse: {
+    id: 'crazyhouse',
+    name: 'Crazyhouse',
+    category: 'classic',
+    boardType: 'crazyhouse',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Gana quien lleve el rey al centro',
-    rules: 'kingOfTheHill',
-    specialElements: {
-      centerHighlight: true
-    }
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Piezas capturadas pueden volver al tablero',
+    rules: 'crazyhouse',
+    specialElements: { dropCaptures: true }
   },
   threeCheck: {
     id: 'threeCheck',
-    name: 'Three Check',
-    category: 'special',
+    name: 'Tres Jaques',
+    category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Contador de jaques visible',
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Gana quien dé tres jaques',
     rules: 'threeCheck',
-    specialElements: {
-      checkCounter: true
-    }
+    specialElements: { checkCounter: true }
   },
-  atomic: {
-    id: 'atomic',
-    name: 'Atomic',
-    category: 'special',
+  suicide: {
+    id: 'suicide',
+    name: 'Suicidio',
+    category: 'classic',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Capturas eliminan piezas adyacentes',
-    rules: 'atomic',
-    specialElements: {
-      explosionEffect: true
-    }
-  },
-  horde: {
-    id: 'horde',
-    name: 'Horde',
-    category: 'special',
-    boardType: 'extended',
-    boardSize: '8x16',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Jugador con horda de peones',
-    rules: 'horde',
-    specialElements: {
-      extraPawns: true
-    }
-  },
-  racingKings: {
-    id: 'racingKings',
-    name: 'Racing Kings',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Gana quien lleva el rey a última fila',
-    rules: 'racingKings',
-    specialElements: {
-      finishLine: true
-    }
-  },
-  bughouse: {
-    id: 'bughouse',
-    name: 'Bughouse',
-    category: 'special',
-    boardType: 'double',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Capturas pasan al compañero',
-    rules: 'bughouse',
-    specialElements: {
-      capturedPieceTransfer: true
-    }
-  },
-  chess960: {
-    id: 'chess960',
-    name: 'Chess960',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Posición inicial aleatoria',
-    rules: 'chess960',
-    specialElements: {
-      randomInitialPosition: true
-    }
-  },
-  kingRandom: {
-    id: 'kingRandom',
-    name: 'King Random',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Solo rey en posición aleatoria',
-    rules: 'kingRandom',
-    specialElements: {
-      onlyKing: true
-    }
-  },
-  pawnBattle: {
-    id: 'pawnBattle',
-    name: 'Pawn Battle',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Solo peones y reyes',
-    rules: 'pawnBattle',
-    specialElements: {
-      onlyPawnsAndKings: true
-    }
-  },
-  nightmare: {
-    id: 'nightmare',
-    name: 'Nightmare',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Movimientos limitados aleatorios',
-    rules: 'nightmare',
-    specialElements: {
-      randomLimitedMoves: true
-    }
-  },
-  mirrorChess: {
-    id: 'mirrorChess',
-    name: 'Mirror Chess',
-    category: 'special',
-    boardType: 'double',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Movimientos se reflejan',
-    rules: 'mirrorChess',
-    specialElements: {
-      mirrorEffect: true
-    }
-  },
-  fogOfWar: {
-    id: 'fogOfWar',
-    name: 'Fog of War',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Solo se ve lo que tus piezas pueden atacar',
-    rules: 'fogOfWar',
-    specialElements: {
-      limitedVisibility: true
-    }
-  },
-  swapChess: {
-    id: 'swapChess',
-    name: 'Swap Chess',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Intercambio de tableros cada 5 jugadas',
-    rules: 'swapChess',
-    specialElements: {
-      boardSwap: true
-    }
-  },
-  timeBomb: {
-    id: 'timeBomb',
-    name: 'Time Bomb',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Cada 10 jugadas se pierden piezas aleatorias',
-    rules: 'timeBomb',
-    specialElements: {
-      randomPieceLoss: true
-    }
-  },
-  invisibleChess: {
-    id: 'invisibleChess',
-    name: 'Invisible Chess',
-    category: 'special',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Piezas ocultas visualmente',
-    rules: 'invisibleChess',
-    specialElements: {
-      invisiblePieces: true
-    }
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Objetivo: perder todas las piezas',
+    rules: 'suicide',
+    specialElements: { reversedGoal: true }
   }
 };
 
-// Modos de Torneo
+// CATEGORÍA ESPECIAL (11 modos)
+const SpecialModes = {
+  atomic: {
+    id: 'atomic',
+    name: 'Atómico',
+    category: 'special',
+    boardType: 'atomic',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Las capturas causan explosiones',
+    rules: 'atomic',
+    specialElements: { explosions: true }
+  },
+  blindfolded: {
+    id: 'blindfolded',
+    name: 'A Ciegas',
+    category: 'special',
+    boardType: 'hidden',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 1800, increment: 0 },
+    description: 'Tablero oculto, juega de memoria',
+    rules: 'blindfolded',
+    specialElements: { hiddenBoard: true }
+  },
+  fogOfWar: {
+    id: 'fogOfWar',
+    name: 'Niebla de Guerra',
+    category: 'special',
+    boardType: 'fog',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 600, increment: 5 },
+    description: 'Solo ves las casillas que tus piezas pueden alcanzar',
+    rules: 'fogOfWar',
+    specialElements: { limitedVision: true }
+  },
+  horde: {
+    id: 'horde',
+    name: 'Horda',
+    category: 'special',
+    boardType: 'horde',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Blancas tienen 36 peones vs piezas normales negras',
+    rules: 'horde',
+    specialElements: { asymmetricStart: true }
+  },
+  racing: {
+    id: 'racing',
+    name: 'Carrera de Reyes',
+    category: 'special',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Gana el primer rey que llegue al otro lado',
+    rules: 'racing',
+    specialElements: { kingRace: true }
+  },
+  antichess: {
+    id: 'antichess',
+    name: 'Antiajedrez',
+    category: 'special',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Objetivo: perder todas las piezas o quedar sin movimientos',
+    rules: 'antichess',
+    specialElements: { reversedGoal: true, forcedCaptures: true }
+  },
+  monster: {
+    id: 'monster',
+    name: 'Monstruo',
+    category: 'special',
+    boardType: 'monster',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Un jugador con piezas extra vs jugador normal',
+    rules: 'monster',
+    specialElements: { extraPieces: true }
+  },
+  upside: {
+    id: 'upside',
+    name: 'Cabeza Abajo',
+    category: 'special',
+    boardType: 'upside',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Tablero invertido 180 grados',
+    rules: 'upside',
+    specialElements: { flippedBoard: true }
+  },
+  placement: {
+    id: 'placement',
+    name: 'Colocación',
+    category: 'special',
+    boardType: 'placement',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 600, increment: 5 },
+    description: 'Primero colocas tus piezas, luego juegas',
+    rules: 'placement',
+    specialElements: { customSetup: true }
+  },
+  relay: {
+    id: 'relay',
+    name: 'Relevo',
+    category: 'special',
+    boardType: 'relay',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 180, increment: 2 },
+    description: 'Equipos de 4 jugadores se turnan cada jugada',
+    rules: 'relay',
+    specialElements: { teamPlay: true }
+  },
+  progressive: {
+    id: 'progressive',
+    name: 'Progresivo',
+    category: 'special',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 600, increment: 5 },
+    description: 'Cada turno puedes hacer más movimientos',
+    rules: 'progressive',
+    specialElements: { multipleMovesPerTurn: true }
+  }
+};
+
+// CATEGORÍA TORNEO (11 modos)
 const TournamentModes = {
-  roundRobin: {
-    id: 'roundRobin',
-    name: 'Round Robin',
+  swissTournament: {
+    id: 'swissTournament',
+    name: 'Torneo Suizo',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Todos contra todos',
-    rules: 'standard',
-    tournamentType: 'roundRobin'
+    timeControl: { initial: 900, increment: 15 },
+    description: 'Sistema suizo de emparejamiento',
+    rules: 'tournament',
+    specialElements: { swissSystem: true, rounds: 7 }
   },
-  elimination: {
-    id: 'elimination',
+  roundRobin: {
+    id: 'roundRobin',
+    name: 'Todos contra Todos',
+    category: 'tournament',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 900, increment: 15 },
+    description: 'Cada jugador juega contra todos los demás',
+    rules: 'tournament',
+    specialElements: { roundRobin: true }
+  },
+  knockout: {
+    id: 'knockout',
     name: 'Eliminación Directa',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Pierde y queda fuera',
-    rules: 'standard',
-    tournamentType: 'elimination'
+    timeControl: { initial: 600, increment: 10 },
+    description: 'Eliminación directa, pierdes y sales',
+    rules: 'tournament',
+    specialElements: { elimination: true }
   },
-  swiss: {
-    id: 'swiss',
-    name: 'Swiss System',
+  arena: {
+    id: 'arena',
+    name: 'Arena',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Emparejamientos por resultados previos',
-    rules: 'standard',
-    tournamentType: 'swiss'
+    timeControl: { initial: 180, increment: 2 },
+    description: 'Torneo continuo por puntos en tiempo limitado',
+    rules: 'tournament',
+    specialElements: { arena: true, duration: 60 }
   },
   teamBattle: {
     id: 'teamBattle',
-    name: 'Team Battle',
+    name: 'Batalla de Equipos',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Equipo de 2-5 jugadores',
-    rules: 'standard',
-    tournamentType: 'team'
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Equipos compiten entre sí',
+    rules: 'tournament',
+    specialElements: { teamBattle: true, teamSize: 8 }
   },
-  arenaMultiplayer: {
-    id: 'arenaMultiplayer',
-    name: 'Arena Multijugador',
+  simultaneous: {
+    id: 'simultaneous',
+    name: 'Simultáneas',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 180, increment: 0 }, // Configurable
-    description: 'Jugadas rápidas consecutivas',
-    rules: 'standard',
-    tournamentType: 'arena'
+    timeControl: { initial: 1800, increment: 0 },
+    description: 'Un maestro juega contra múltiples oponentes',
+    rules: 'tournament',
+    specialElements: { oneVsMany: true }
   },
-  kingOfTheHillTournament: {
-    id: 'kingOfTheHillTournament',
-    name: 'King of the Hill Tournament',
+  thematic: {
+    id: 'thematic',
+    name: 'Temático',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Torneo de King of the Hill',
-    rules: 'kingOfTheHill',
-    tournamentType: 'swiss',
-    specialElements: {
-      centerHighlight: true
-    }
+    timeControl: { initial: 900, increment: 15 },
+    description: 'Todas las partidas empiezan con la misma apertura',
+    rules: 'tournament',
+    specialElements: { fixedOpening: true }
   },
-  atomicTournament: {
-    id: 'atomicTournament',
-    name: 'Atomic Tournament',
+  blitzTourney: {
+    id: 'blitzTourney',
+    name: 'Torneo Blitz',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Torneo de Atomic',
-    rules: 'atomic',
-    tournamentType: 'swiss',
-    specialElements: {
-      explosionEffect: true
-    }
+    timeControl: { initial: 300, increment: 0 },
+    description: 'Torneo de partidas rápidas',
+    rules: 'tournament',
+    specialElements: { fastPaced: true }
   },
-  chess960Tournament: {
-    id: 'chess960Tournament',
-    name: 'Chess960 Tournament',
+  bulletTourney: {
+    id: 'bulletTourney',
+    name: 'Torneo Bullet',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Torneo de Chess960',
-    rules: 'chess960',
-    tournamentType: 'swiss',
-    specialElements: {
-      randomInitialPosition: true
-    }
+    timeControl: { initial: 60, increment: 0 },
+    description: 'Torneo de partidas ultrarrápidas',
+    rules: 'tournament',
+    specialElements: { ultraFast: true }
   },
-  fogOfWarTournament: {
-    id: 'fogOfWarTournament',
-    name: 'Fog of War Tournament',
+  titled: {
+    id: 'titled',
+    name: 'Solo Titulados',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 }, // Configurable
-    description: 'Torneo con visibilidad limitada',
-    rules: 'fogOfWar',
-    tournamentType: 'swiss',
-    specialElements: {
-      limitedVisibility: true
-    }
+    timeControl: { initial: 900, increment: 15 },
+    description: 'Solo para jugadores con título FIDE',
+    rules: 'tournament',
+    specialElements: { titleRequired: true }
   },
-  bulletTournament: {
-    id: 'bulletTournament',
-    name: 'Bullet Tournament',
+  lichessArena: {
+    id: 'lichessArena',
+    name: 'Arena Estilo Lichess',
     category: 'tournament',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 60, increment: 0 }, // Configurable
-    description: 'Rápidas partidas 1+0 o 2+1',
-    rules: 'standard',
-    tournamentType: 'arena'
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Sistema de puntos con streaks y berserks',
+    rules: 'tournament',
+    specialElements: { streaks: true, berserks: true }
   }
 };
 
-// Modos Únicos de la plataforma
+// CATEGORÍA ÚNICO (11 modos)
 const UniqueModes = {
   speedChessRandom: {
     id: 'speedChessRandom',
@@ -473,16 +411,14 @@ const UniqueModes = {
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 180, increment: 0 }, // Aleatorio entre 60-180 segundos
-    description: 'Partidas de 1-3 minutos aleatorias',
+    timeControl: { initial: 180, increment: 0 },
+    description: 'Tiempo aleatorio entre 1-3 minutos',
     rules: 'standard',
-    specialElements: {
-      randomTimeControl: true
-    }
+    specialElements: { randomTimeControl: true }
   },
   chessPuzzleBattle: {
     id: 'chessPuzzleBattle',
-    name: 'Chess Puzzle Battle',
+    name: 'Batalla de Puzzles',
     category: 'unique',
     boardType: 'standard',
     boardSize: '8x8',
@@ -490,229 +426,353 @@ const UniqueModes = {
     timeControl: { initial: 300, increment: 0 },
     description: 'Competición de resolución de puzzles',
     rules: 'puzzle',
-    specialElements: {
-      puzzleMode: true
-    }
+    specialElements: { puzzleMode: true }
   },
-  trainingMode: {
-    id: 'trainingMode',
-    name: 'Training Mode',
+  powerUps: {
+    id: 'powerUps',
+    name: 'Power-Ups',
+    category: 'unique',
+    boardType: 'powerup',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 600, increment: 5 },
+    description: 'Casillas especiales dan poderes a las piezas',
+    rules: 'powerups',
+    specialElements: { specialSquares: true, powerups: true }
+  },
+  timeOdds: {
+    id: 'timeOdds',
+    name: 'Ventaja de Tiempo',
     category: 'unique',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 0, increment: 0 }, // Sin límite de tiempo
-    description: 'IA guía movimientos',
-    rules: 'training',
-    specialElements: {
-      aiGuidance: true
-    }
+    timeControl: { initial: 600, increment: 0 },
+    description: 'Un jugador tiene más tiempo que el otro',
+    rules: 'timeOdds',
+    specialElements: { asymmetricTime: true }
   },
-  historicalGames: {
-    id: 'historicalGames',
-    name: 'Historical Games',
+  materialOdds: {
+    id: 'materialOdds',
+    name: 'Ventaja Material',
     category: 'unique',
+    boardType: 'odds',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 900, increment: 15 },
+    description: 'Un jugador empieza sin algunas piezas',
+    rules: 'materialOdds',
+    specialElements: { asymmetricMaterial: true }
+  },
+  survival: {
+    id: 'survival',
+    name: 'Supervivencia',
+    category: 'unique',
+    boardType: 'survival',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 0 },
+    description: 'Aguanta el mayor tiempo posible contra múltiples oponentes',
+    rules: 'survival',
+    specialElements: { multipleOpponents: true }
+  },
+  mystery: {
+    id: 'mystery',
+    name: 'Misterio',
+    category: 'unique',
+    boardType: 'mystery',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 600, increment: 5 },
+    description: 'Las piezas del oponente están ocultas hasta que se mueven',
+    rules: 'mystery',
+    specialElements: { hiddenPieces: true }
+  },
+  escalating: {
+    id: 'escalating',
+    name: 'Escalada',
+    category: 'unique',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 60, increment: 1 },
+    description: 'El tiempo aumenta con cada jugada',
+    rules: 'escalating',
+    specialElements: { increasingTime: true }
+  },
+  puzzle: {
+    id: 'puzzle',
+    name: 'Resolver Puzzles',
+    category: 'unique',
+    boardType: 'puzzle',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 0, increment: 0 },
+    description: 'Resuelve puzzles tácticos de diferentes niveles',
+    rules: 'puzzle',
+    specialElements: { puzzleSolving: true }
+  },
+  cooperative: {
+    id: 'cooperative',
+    name: 'Cooperativo',
+    category: 'unique',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 1800, increment: 0 },
+    description: 'Dos jugadores cooperan para lograr jaque mate',
+    rules: 'cooperative',
+    specialElements: { cooperation: true }
+  },
+  randomMover: {
+    id: 'randomMover',
+    name: 'Movimiento Aleatorio',
+    category: 'unique',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Cada 5 jugadas se hace un movimiento aleatorio',
+    rules: 'randomMover',
+    specialElements: { randomMoves: true }
+  }
+};
+
+// CATEGORÍA ENTRENAMIENTO (11 modos)
+const TrainingModes = {
+  tacticalTraining: {
+    id: 'tacticalTraining',
+    name: 'Entrenamiento Táctico',
+    category: 'training',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 300, increment: 0 },
+    description: 'Resolver ejercicios de jaque mate en 1, 2 o 3 movimientos',
+    rules: 'tactical',
+    specialElements: { matePuzzles: true }
+  },
+  dailyPuzzle: {
+    id: 'dailyPuzzle',
+    name: 'Puzzle del Día',
+    category: 'training',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 600, increment: 0 },
+    description: 'Un problema nuevo diario con ranking',
+    rules: 'dailyPuzzle',
+    specialElements: { dailyChallenge: true, ranking: true }
+  },
+  learningMode: {
+    id: 'learningMode',
+    name: 'Modo Aprendizaje',
+    category: 'training',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 0, increment: 0 },
+    description: 'Explicación automática de errores y sugerencias',
+    rules: 'learning',
+    specialElements: { autoExplanation: true, suggestions: true }
+  },
+  analysisMode: {
+    id: 'analysisMode',
+    name: 'Modo Análisis',
+    category: 'training',
+    boardType: 'standard',
+    boardSize: '8x8',
+    pieceColors: { white: '#FFFFFF', black: '#000000' },
+    timeControl: { initial: 0, increment: 0 },
+    description: 'Ver jugadas alternativas con evaluación de Stockfish',
+    rules: 'analysis',
+    specialElements: { stockfishAnalysis: true, alternativeMoves: true }
+  },
+  historical: {
+    id: 'historical',
+    name: 'Modo Histórico',
+    category: 'training',
     boardType: 'historical',
     boardSize: '8x8',
-    pieceColors: { white: '#D4AF37', black: '#4B3621' }, // Dorado y marrón oscuro
-    timeControl: { initial: 0, increment: 0 }, // Sin límite de tiempo
-    description: 'Partidas históricas famosas',
+    pieceColors: { white: '#D4AF37', black: '#4B3621' },
+    timeControl: { initial: 0, increment: 0 },
+    description: 'Recrear partidas famosas (ej. Kasparov vs Deep Blue)',
     rules: 'historical',
-    specialElements: {
-      historicalPieces: true
-    }
+    specialElements: { famousGames: true, historicalPieces: true }
   },
-  challengeMode: {
-    id: 'challengeMode',
-    name: 'Challenge Mode',
-    category: 'unique',
+  didactic: {
+    id: 'didactic',
+    name: 'Modo Didáctico',
+    category: 'training',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 },
-    description: 'Objetivos especiales por partida',
-    rules: 'challenge',
-    specialElements: {
-      objectives: true
-    }
+    timeControl: { initial: 0, increment: 0 },
+    description: 'Explica jugada por jugada qué sucede y por qué',
+    rules: 'didactic',
+    specialElements: { explanations: true, teaching: true }
   },
-  tacticalArena: {
-    id: 'tacticalArena',
-    name: 'Tactical Arena',
-    category: 'unique',
-    boardType: 'standard',
+  childMode: {
+    id: 'childMode',
+    name: 'Modo Infantil',
+    category: 'training',
+    boardType: 'simplified',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 300, increment: 0 },
-    description: 'Retos de tácticas rápidas',
-    rules: 'tactical',
-    specialElements: {
-      tacticalChallenges: true
-    }
+    timeControl: { initial: 900, increment: 0 },
+    description: 'Solo con reyes, damas y peones para simplificar',
+    rules: 'simplified',
+    specialElements: { simplifiedPieces: true }
   },
-  endgameSimulator: {
-    id: 'endgameSimulator',
-    name: 'Endgame Simulator',
-    category: 'unique',
-    boardType: 'reduced',
-    boardSize: '6x6',
+  endgameTraining: {
+    id: 'endgameTraining',
+    name: 'Entrenamiento de Finales',
+    category: 'training',
+    boardType: 'endgame',
+    boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 300, increment: 0 },
-    description: 'Práctica de finales',
+    timeControl: { initial: 600, increment: 10 },
+    description: 'Practica finales específicos (Rey+Torre vs Rey, etc.)',
     rules: 'endgame',
-    specialElements: {
-      reducedBoard: true
-    }
+    specialElements: { endgamePositions: true }
   },
-  crazyPieces: {
-    id: 'crazyPieces',
-    name: 'Crazy Pieces',
-    category: 'unique',
+  openingTraining: {
+    id: 'openingTraining',
+    name: 'Entrenamiento de Aperturas',
+    category: 'training',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 },
-    description: 'Piezas con movimientos alternativos',
-    rules: 'crazyPieces',
-    specialElements: {
-      alternativeMovements: true
-    }
+    timeControl: { initial: 300, increment: 3 },
+    description: 'Practica aperturas específicas con retroalimentación',
+    rules: 'opening',
+    specialElements: { openingBook: true, feedback: true }
   },
-  puzzleRace: {
-    id: 'puzzleRace',
-    name: 'Puzzle Race',
-    category: 'unique',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 300, increment: 0 },
-    description: 'Resolver puzzles antes que IA rival',
-    rules: 'puzzleRace',
-    specialElements: {
-      raceMode: true
-    }
-  },
-  aiChallenge: {
-    id: 'aiChallenge',
-    name: 'AI Challenge',
-    category: 'unique',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 },
-    description: 'Jugador vs IA',
-    rules: 'standard',
-    specialElements: {
-      aiOpponent: true
-    }
-  },
-  teamAiBattle: {
-    id: 'teamAiBattle',
-    name: 'Team AI Battle',
-    category: 'unique',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 },
-    description: 'Equipo de jugadores vs equipo de IAs',
-    rules: 'teamBattle',
-    specialElements: {
-      teamPlay: true
-    }
-  },
-  mirrorArena: {
-    id: 'mirrorArena',
-    name: 'Mirror Arena',
-    category: 'unique',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 },
-    description: 'Movimientos espejo',
-    rules: 'mirror',
-    specialElements: {
-      mirrorMovements: true
-    }
-  },
-  fogOfWarExtreme: {
-    id: 'fogOfWarExtreme',
-    name: 'Fog of War Extreme',
-    category: 'unique',
-    boardType: 'standard',
-    boardSize: '8x8',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 },
-    description: 'Piezas invisibles hasta atacar',
-    rules: 'fogOfWarExtreme',
-    specialElements: {
-      extremeFog: true
-    }
-  },
-  timePressureDuel: {
-    id: 'timePressureDuel',
-    name: 'Time Pressure Duel',
-    category: 'unique',
+  speedTraining: {
+    id: 'speedTraining',
+    name: 'Entrenamiento de Velocidad',
+    category: 'training',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
     timeControl: { initial: 30, increment: 0 },
-    description: 'Reloj muy rápido (30s por jugador)',
-    rules: 'standard',
-    specialElements: {
-      extremeTimeControl: true
-    }
+    description: 'Mejora tu velocidad de cálculo',
+    rules: 'speed',
+    specialElements: { speedFocus: true }
   },
-  atomicChaos: {
-    id: 'atomicChaos',
-    name: 'Atomic Chaos',
-    category: 'unique',
+  masterClass: {
+    id: 'masterClass',
+    name: 'Clase Magistral',
+    category: 'training',
     boardType: 'standard',
     boardSize: '8x8',
     pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 },
-    description: 'Efectos de explosión',
-    rules: 'atomicChaos',
-    specialElements: {
-      chaosExplosions: true
-    }
-  },
-  hordeChallenge: {
-    id: 'hordeChallenge',
-    name: 'Horde Challenge',
-    category: 'unique',
-    boardType: 'extended',
-    boardSize: '8x16',
-    pieceColors: { white: '#FFFFFF', black: '#000000' },
-    timeControl: { initial: 600, increment: 0 },
-    description: 'Desafío contra horda de peones',
-    rules: 'hordeChallenge',
-    specialElements: {
-      hordeMode: true
-    }
+    timeControl: { initial: 0, increment: 0 },
+    description: 'Aprende de las partidas de grandes maestros',
+    rules: 'masterclass',
+    specialElements: { masterGames: true, annotations: true }
   }
 };
 
-// Exportar todos los modos
+// Exportar todos los modos consolidados
 export const AllGameModes = {
   ...ClassicModes,
   ...SpecialModes,
   ...TournamentModes,
-  ...UniqueModes
+  ...UniqueModes,
+  ...TrainingModes
 };
 
-// Exportar por categorías
+// Categorías organizadas
 export const GameModeCategories = {
-  classic: Object.values(ClassicModes),
-  special: Object.values(SpecialModes),
-  tournament: Object.values(TournamentModes),
-  unique: Object.values(UniqueModes)
+  classic: {
+    name: 'Clásico',
+    description: 'Modos tradicionales de ajedrez',
+    icon: '♔',
+    color: '#2E7D32',
+    modes: Object.values(ClassicModes)
+  },
+  special: {
+    name: 'Especial',
+    description: 'Variantes con reglas modificadas',
+    icon: '⚡',
+    color: '#7B1FA2',
+    modes: Object.values(SpecialModes)
+  },
+  tournament: {
+    name: 'Torneo',
+    description: 'Modos competitivos organizados',
+    icon: '🏆',
+    color: '#F57C00',
+    modes: Object.values(TournamentModes)
+  },
+  unique: {
+    name: 'Único',
+    description: 'Modos exclusivos de la plataforma',
+    icon: '🎯',
+    color: '#1976D2',
+    modes: Object.values(UniqueModes)
+  },
+  training: {
+    name: 'Entrenamiento',
+    description: 'Modos para mejorar habilidades',
+    icon: '📚',
+    color: '#388E3C',
+    modes: Object.values(TrainingModes)
+  }
+};
+
+// Funciones de utilidad
+export const getGameModeById = (id) => {
+  return AllGameModes[id] || null;
+};
+
+export const getGameModesByCategory = (category) => {
+  return GameModeCategories[category]?.modes || [];
+};
+
+export const getRandomGameMode = (category = null) => {
+  const modes = category ? getGameModesByCategory(category) : Object.values(AllGameModes);
+  return modes[Math.floor(Math.random() * modes.length)];
+};
+
+export const searchGameModes = (query) => {
+  const searchTerm = query.toLowerCase();
+  return Object.values(AllGameModes).filter(mode => 
+    mode.name.toLowerCase().includes(searchTerm) ||
+    mode.description.toLowerCase().includes(searchTerm) ||
+    mode.category.toLowerCase().includes(searchTerm)
+  );
+};
+
+// Verificación de integridad (55 modos exactos)
+export const getTotalModeCount = () => {
+  return Object.keys(AllGameModes).length;
+};
+
+export const getCategoryModeCount = () => {
+  return {
+    classic: Object.keys(ClassicModes).length,
+    special: Object.keys(SpecialModes).length,
+    tournament: Object.keys(TournamentModes).length,
+    unique: Object.keys(UniqueModes).length,
+    training: Object.keys(TrainingModes).length,
+    total: getTotalModeCount()
+  };
 };
 
 export default {
+  AllGameModes,
+  GameModeCategories,
   ClassicModes,
   SpecialModes,
   TournamentModes,
   UniqueModes,
-  AllGameModes,
-  GameModeCategories
+  TrainingModes,
+  getGameModeById,
+  getGameModesByCategory,
+  getRandomGameMode,
+  searchGameModes,
+  getTotalModeCount,
+  getCategoryModeCount
 };

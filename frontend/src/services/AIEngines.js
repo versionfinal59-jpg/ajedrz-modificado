@@ -1,6 +1,8 @@
-// AIEngines.js - 20 motores de IA con estilos distintos
-const AIEngines = {
-  // Motores existentes (11)
+// Sistema completo de IAs - Integración con BotsSystem
+import { StockfishBots, MainAIs, BotCategories, getBotById, getRecommendedBot } from './BotsSystem.js';
+
+// Motores de IA existentes (compatibilidad hacia atrás)
+const LegacyEngines = {
   agresor: { name: "Agresor", description: "IA agresiva", difficulty: "intermedio", style: "agresivo" },
   aleatoria: { name: "Aleatoria", description: "IA aleatoria", difficulty: "principiante", style: "impredecible" },
   aperturus: { name: "Aperturus", description: "IA de aperturas", difficulty: "intermedio", style: "teórico" },
@@ -12,8 +14,6 @@ const AIEngines = {
   stocky: { name: "Stocky", description: "IA tradicional", difficulty: "experto", style: "calculador" },
   stylo: { name: "Stylo", description: "IA adaptativa", difficulty: "avanzado", style: "adaptativo" },
   tactix: { name: "Tactix", description: "IA táctica", difficulty: "intermedio", style: "táctico" },
-  
-  // Nuevos motores (9)
   principiante: { name: "Principiante", description: "IA para novatos", difficulty: "principiante", style: "educativo" },
   maestro: { name: "Maestro", description: "IA de nivel maestro", difficulty: "experto", style: "maestro" },
   gambito: { name: "Gambito", description: "IA de sacrificios", difficulty: "intermedio", style: "sacrificio" },
@@ -25,4 +25,43 @@ const AIEngines = {
   sovietico: { name: "Soviético", description: "IA soviética", difficulty: "avanzado", style: "soviético" }
 };
 
+// Combinación de todos los motores disponibles
+const AIEngines = {
+  // Motores legacy
+  ...LegacyEngines,
+  
+  // 55 Bots de Stockfish
+  ...StockfishBots,
+  
+  // 6 IAs principales
+  ...MainAIs
+};
+
+// Funciones de utilidad
+export const getAIByDifficulty = (difficulty) => {
+  return Object.values(AIEngines).filter(ai => ai.difficulty === difficulty || ai.category === difficulty);
+};
+
+export const getAIByStyle = (style) => {
+  return Object.values(AIEngines).filter(ai => ai.style === style);
+};
+
+export const getRandomAI = (category = null) => {
+  const engines = category ? 
+    Object.values(AIEngines).filter(ai => ai.category === category) : 
+    Object.values(AIEngines);
+  return engines[Math.floor(Math.random() * engines.length)];
+};
+
+export const getAIRecommendation = (playerElo) => {
+  // Usar el sistema de recomendación de bots si hay ELO
+  if (playerElo && typeof playerElo === 'number') {
+    return getRecommendedBot(playerElo);
+  }
+  
+  // Fallback a selección aleatoria
+  return getRandomAI('intermedio');
+};
+
+export { StockfishBots, MainAIs, BotCategories, getBotById };
 export default AIEngines;
